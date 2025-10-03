@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechGear - Premium Tech Accessories</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><defs><linearGradient id='grad' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%233a86ff'/><stop offset='100%' stop-color='%238338ec'/></linearGradient></defs><rect width='16' height='16' fill='url(%23grad)' rx='3'/><text x='8' y='12' font-family='Arial' font-size='8' font-weight='bold' fill='white' text-anchor='middle'>⚡</text></svg>" type="image/svg+xml">
+</head>
+<body>
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        🚀 Free shipping on all orders over $75 + 30-day money-back guarantee!
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <!-- Logo -->
+            <div class="logo">
+                <a href="#" class="logo-link" onclick="showPage('home')">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">TechGear</span>
+                </a>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="navigation">
+                <ul class="nav-list">
+                    <li><a href="#" onclick="showPage('home')">Home</a></li>
+                    <li><a href="#" onclick="showPage('shop')">Shop</a></li>
+                    <li><a href="#" onclick="showPage('deals')">Deals</a></li>
+                </ul>
+            </nav>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <form class="search-form" onsubmit="handleSearch(event)">
+                    <div class="search-input-wrapper">
+                        <input type="text" placeholder="Search products..." class="search-input" id="searchInput">
+                        <button type="submit" class="search-button">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Header Icons -->
+            <div class="header-icons">
+                <a href="#" class="icon-button" onclick="showPage('account')">
+                    <i class="fas fa-user"></i>
+                </a>
+                <a href="#" class="cart-link" onclick="showPage('cart')">
+                    <div class="cart-container">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge" id="cartCount">0</span>
+                    </div>
+                </a>
+                <button class="mobile-menu-button" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <nav class="mobile-nav">
+                <a href="#" onclick="showPage('home'); toggleMobileMenu()">Home</a>
+                <a href="#" onclick="showPage('shop'); toggleMobileMenu()">Shop</a>
+                <a href="#" onclick="showPage('deals'); toggleMobileMenu()">Deals</a>
+                <a href="#" onclick="showPage('about'); toggleMobileMenu()">About</a>
+                <a href="#" onclick="showPage('contact'); toggleMobileMenu()">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <!-- Hero Section -->
+            <div class="hero-section">
+                <div class="hero-container">
+                    <div class="hero-content">
+                        <div class="badge">🎉 FLASH SALE</div>
+                        <h1 class="hero-title">
+                            Premium Tech<br>
+                            <span class="gradient-text">Accessories</span><br>
+                            That Elevate
+                        </h1>
+                        <p class="hero-description">
+                            Discover cutting-edge phone cases, lightning-fast chargers, 
+                            crystal-clear audio gear, and smart accessories designed for your digital lifestyle.
+                        </p>
+                        <div class="hero-stats">
+                            <div class="stat">
+                                <div class="stat-number">10,500+</div>
+                                <div class="stat-label">Happy Customers</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-number">4.9/5</div>
+                                <div class="stat-label">Customer Rating</div>
+                            </div>
+                        </div>
+                        <div class="hero-actions">
+                            <button class="cta-button primary" onclick="showPage('shop')">
+                                Shop Collection <i class="fas fa-arrow-right"></i>
+                            </button>
+                            <button class="cta-button secondary">
+                                <i class="fas fa-play"></i> Watch Demo
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="product-showcase">
+                            <div class="main-product">📱</div>
+                            <div class="product-card card-1">
+                                <div class="product-emoji">🎧</div>
+                                <div class="product-info">
+                                    <div class="product-name">Wireless Earbuds</div>
+                                    <div class="product-price">$79.99</div>
+                                </div>
+                            </div>
+                            <div class="product-card card-2">
+                                <div class="product-emoji">⌚</div>
+                                <div class="product-info">
+                                    <div class="product-name">Smart Watch</div>
+                                    <div class="product-price">$199.99</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories Section -->
+            <div class="categories-section">
+                <div class="container">
+                    <h2>Shop by Category</h2>
+                    <div class="categories-grid">
+                        <div class="category-card" onclick="showPage('shop', 'phone-cases')">
+                            <div class="category-icon">📱</div>
+                            <h3>Phone Cases</h3>
+                            <p>Protective & stylish cases</p>
+                            <span class="shop-now">Shop Now →</span>
+                        </div>
+                        <div class="category-card" onclick="showPage('shop', 'audio')">
+                            <div class="category-icon">🎧</div>
+                            <h3>Audio Gear</h3>
+                            <p>Headphones & speakers</p>
+                            <span class="shop-now">Shop Now →</span>
+                        </div>
+                        <div class="category-card" onclick="showPage('shop', 'laptop')">
+                            <div class="category-icon">💻</div>
+                            <h3>Laptop Accessories</h3>
+                            <p>Sleeves & peripherals</p>
+                            <span class="shop-now">Shop Now →</span>
+                        </div>
+                        <div class="category-card" onclick="showPage('shop', 'charging')">
+                            <div class="category-icon">⚡</div>
+                            <h3>Charging</h3>
+                            <p>Fast chargers & power banks</p>
+                            <span class="shop-now">Shop Now →</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Shop Page -->
+        <section id="shop" class="page">
+            <div class="container">
+                <div class="shop-header">
+                    <h1>Tech Accessories</h1>
+                    <div class="shop-controls">
+                        <div class="results-count" id="resultsCount">Showing 12 products</div>
+                        <select class="sort-select" onchange="sortProducts(this.value)">
+                            <option value="featured">Featured</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="rating">Highest Rated</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="shop-content">
+                    <!-- Filters Sidebar -->
+                    <aside class="filters-sidebar">
+                        <h3>Filters</h3>
+                        
+                        <!-- Price Range -->
+                        <div class="filter-group">
+                            <h4>Price Range</h4>
+                            <div class="price-range">
+                                <div class="price-display">
+                                    $<span id="minPrice">0</span> - $<span id="maxPrice">1000</span>
+                                </div>
+                                <input type="range" min="0" max="1000" value="1000" class="range-slider" 
+                                       oninput="updatePriceRange(this.value)">
+                            </div>
+                        </div>
+
+                        <!-- Categories -->
+                        <div class="filter-group">
+                            <h4>Category</h4>
+                            <div class="filter-options">
+                                <label class="filter-option">
+                                    <input type="checkbox" value="Phone Cases" onchange="filterProducts()">
+                                    Phone Cases
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" value="Audio Gear" onchange="filterProducts()">
+                                    Audio Gear
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" value="Laptop Accessories" onchange="filterProducts()">
+                                    Laptop Accessories
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" value="Charging" onchange="filterProducts()">
+                                    Charging
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Rating -->
+                        <div class="filter-group">
+                            <h4>Customer Rating</h4>
+                            <div class="filter-options">
+                                <label class="filter-option">
+                                    <input type="radio" name="rating" value="4" onchange="filterProducts()">
+                                    <span class="rating-stars">★★★★☆ & up</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="radio" name="rating" value="3" onchange="filterProducts()">
+                                    <span class="rating-stars">★★★☆☆ & up</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button class="clear-filters" onclick="clearFilters()">Clear All Filters</button>
+                    </aside>
+
+                    <!-- Products Grid -->
+                    <div class="products-grid">
+                        <div class="products-container" id="productsContainer">
+                            <!-- Products will be dynamically loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cart Page -->
+        <section id="cart" class="page">
+            <div class="container">
+                <h1>Shopping Cart</h1>
+                <div class="cart-content">
+                    <div class="cart-items" id="cartItems">
+                        <!-- Cart items will be dynamically loaded here -->
+                    </div>
+                    
+                    <div class="order-summary">
+                        <h3>Order Summary</h3>
+                        <div class="summary-details">
+                            <div class="summary-row">
+                                <span>Subtotal</span>
+                                <span id="subtotal">$0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Shipping</span>
+                                <span id="shipping">FREE</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Tax</span>
+                                <span id="tax">$0.00</span>
+                            </div>
+                            <div class="summary-divider"></div>
+                            <div class="summary-row total">
+                                <span>Total</span>
+                                <span id="total">$0.00</span>
+                            </div>
+                        </div>
+                        <button class="checkout-btn" onclick="showPage('checkout')" disabled>
+                            Proceed to Checkout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Checkout Page -->
+        <section id="checkout" class="page">
+            <div class="container">
+                <h1>Checkout</h1>
+                <div class="checkout-content">
+                    <div class="checkout-steps">
+                        <div class="step active">1. Shipping</div>
+                        <div class="step">2. Payment</div>
+                        <div class="step">3. Review</div>
+                    </div>
+
+                    <div class="checkout-form">
+                        <h3>Shipping Information</h3>
+                        <form id="checkoutForm">
+                            <div class="form-row">
+                                <input type="text" placeholder="First Name" required>
+                                <input type="text" placeholder="Last Name" required>
+                            </div>
+                            <input type="text" placeholder="Address" required>
+                            <div class="form-row">
+                                <input type="text" placeholder="City" required>
+                                <input type="text" placeholder="ZIP Code" required>
+                            </div>
+                            <input type="email" placeholder="Email" required>
+                            <input type="tel" placeholder="Phone Number" required>
+                            
+                            <h3>Payment Method</h3>
+                            <div class="payment-methods">
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="card" checked>
+                                    Credit/Debit Card
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="paypal">
+                                    PayPal
+                                </label>
+                            </div>
+
+                            <button type="submit" class="place-order-btn">
+                                Place Your Order
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Other Pages -->
+        <section id="categories" class="page">
+            <div class="container">
+                <h1>Categories</h1>
+                <p>Browse our product categories</p>
+            </div>
+        </section>
+
+        <section id="deals" class="page">
+            <div class="container">
+                <h1>Deals & Offers</h1>
+                <p>Special discounts and promotions</p>
+            </div>
+        </section>
+
+        <section id="about" class="page">
+            <div class="container">
+                <h1>About Us</h1>
+                <p>Learn more about TechGear</p>
+            </div>
+        </section>
+
+        <section id="contact" class="page">
+            <div class="container">
+                <h1>Contact Us</h1>
+                <p>Get in touch with our team</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TechGear</h3>
+                    <p>Your premier destination for premium tech accessories.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Shop</h4>
+                    <a href="#" onclick="showPage('shop')">All Products</a>
+                    <a href="#" onclick="showPage('categories')">Categories</a>
+                    <a href="#" onclick="showPage('deals')">Deals</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <a href="#" onclick="showPage('contact')">Contact Us</a>
+                    <a href="#">Shipping Info</a>
+                    <a href="#">Returns</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe for updates</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Your email">
+                        <button>Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 TechGear. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
